@@ -1,0 +1,3 @@
+# Prettier already skips node_modules and anything in .gitignore.
+pnpm-lock.yaml
+next-env.d.ts
