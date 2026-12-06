@@ -91,7 +91,9 @@ never the employer's text, templates, names or tooling (no ADO, no Confluence fo
   folder with the first real decision, not before.
 - **Changelog + version:** `CHANGELOG.md` (Keep a Changelog) + SemVer per app once there is something to release.
 - **Scope discipline:** build what the current issue says; ideas go to new issues, not into the diff.
-- **Secrets:** `.env` only, git-ignored; a secret-scanning pre-commit hook (gitleaks) before the first push.
+- **Secrets:** `.env` only, git-ignored; gitleaks runs in the versioned pre-commit hook `.githooks/pre-commit`.
+- **After every fresh clone:** `git config core.hooksPath .githooks` and set the repo-local `user.name` /
+  `user.email` (the GitHub noreply address — never a work email).
 
 ## Budget / providers
 
@@ -114,3 +116,8 @@ only for demo. Public demo must have rate limiting and a spend cap.
 - **2026-12-05** — Session 1. Step 0 discovery done; project A (Label Lens) chosen, borrowing from B/C. Repo folder
   created, docs scaffolded. No code yet. Next: decide providers/budget, create the GitHub repo, start Week 1
   (React rendering model + first Python drill).
+- **2026-12-05** — Session 2 (Week 1). On `feature/1-web-scaffold` (issue #1): Next.js 16 app in `web/`,
+  `.gitattributes`, render lab at `web/app/lab/renders/page.tsx` (+3 fixed with updaters). Not committed yet.
+  Pending: rename `addThreeBuggy`/fix stale comment, switch +1 to the updater form, move gitleaks to a versioned
+  pre-commit config, then review + commit. Python drill #1 (first unique character) in progress — approach and
+  Big-O first. Next session: Server vs Client Components.
