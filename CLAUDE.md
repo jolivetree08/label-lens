@@ -37,7 +37,8 @@ Claude acts as a **senior engineering mentor**, not a code generator. Read this 
    hypotheses, narrowing (logs/breakpoints/bisect), root-cause fix, regression test.
 2. **Logic drill** (2×/week, 20–30 min): alternate TypeScript and **Python**. José explains approach + complexity
    before coding, then tests his own edge cases. Difficulty adapts; weak spots tracked in `private/LEARNING_LOG.md`.
-   Drill files live **outside this repo**, in `D:\Code\Pyton\drills\` (`dNNN_<name>.py` / `.ts`).
+   Drill files live **outside this repo**: Python in `D:\Code\Python\drills\`, TypeScript in
+   `D:\Code\TypeScript\drills\` (`dNNN-<name>.py` / `.ts`).
 3. **Mock live-debugging interview** (every 2 weeks, 30 min, unfamiliar code, time pressure).
 4. **Debugging script** drilled until automatic: *Reproduce → Read the error → Hypothesise → Test the cheapest
    hypothesis → Narrow (bisect/log/breakpoint) → Fix root cause → Add a test → Explain.*
@@ -119,11 +120,16 @@ only for demo. Public demo must have rate limiting and a spend cap.
 - **2026-12-06** — Week 1, session 1 **done**. PR #3 rebase-merged into `main`, issue #1 closed: Next.js 16 app in
   `web/` (App Router, TS, Tailwind, Prettier/ESLint), `.gitattributes` (LF), versioned gitleaks hook
   (`.githooks/pre-commit`), render lab at `/lab/renders`. Python drill d001 (first unique character) done — lives
-  outside the repo in `D:\Code\Pyton\drills\` (3 small style fixes left: print in function, `if` parens, blank
+  outside the repo in `D:\Code\Python\drills\` (3 small style fixes left: print in function, `if` parens, blank
   lines). Open backlog: #2 gate/remove `/lab` routes before first deploy.
 - **2026-12-12** — Week 1, session 2: **Server vs Client Components**. PR #5 (issue #4): `/labels` page on a
   20-label openFDA fixture (`web/data/labels.json`), `getLabels()` marked `server-only`, list cached with
   `"use cache"`, `FavouriteButton` client island. Covered hydration, the client boundary, Suspense vs `'use cache'`
   under `cacheComponents`, and props serialised into the RSC payload. Learning log moved to git-ignored `private/`.
-- **Next:** merge PR #5, then the TypeScript logic drill to close Week 1. Open follow-up: move `"use cache"` from
-  `labels-list.tsx` into `getLabels()` (cache the data layer, not one component).
+  PR #5 rebase-merged, issue #4 closed.
+- **2026-12-14** — Week 1 **done**. TypeScript drill d002 (merge overlapping windows): correct first try, 8 edge-case
+  tests, first Big-O derivation (O(n log n) time, O(n) space). README drafted (honest status table, run-locally
+  steps verified with `pnpm build`) — not committed yet.
+- **Next:** commit the README on its own issue/branch (+ LICENSE choice, tone down the repo description); then
+  issue #2 (gate `/lab`) and a free Vercel deploy of `/labels` so the repo link shows something live. Week 2 starts
+  after that. Open follow-up: move `"use cache"` from `labels-list.tsx` into `getLabels()`.
